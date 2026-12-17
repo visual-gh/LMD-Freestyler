@@ -74,6 +74,9 @@ internal static class StickInput
 
     public static bool Lean { get; private set; }
 
+    /// <summary>LB is held with the pad steering by screen: the game steers from the stick's sideways part alone.</summary>
+    public static bool LeanOwnsSteering { get; private set; }
+
     public static ushort KeyTricks { get; private set; }
 
     public static ushort StickTricks { get; private set; }
@@ -135,6 +138,7 @@ internal static class StickInput
         Stick = Shape(Mirror(keys.sqrMagnitude > 0f ? keys : raw, mirrored), Config.Deadzone);
         _claimed = ClaimsBoth(buttons, PitchControl.WheelUp, _claimed);
         Lean = LeanHeld(buttons, Input.GetKey(KeyCode.U), _claimed);
+        LeanOwnsSteering = Lean && keys == Vector2.zero && GameState.ScreenSteering;
         // Jump only works in LMD Custom Rides' rides. In base-game runs a pop could open lines that don't exist.
         var jump = JumpHeld(buttons, Input.GetKey(KeyCode.O), _claimed) && CustomRide.Now;
         var live = GameState.JumpCounts;

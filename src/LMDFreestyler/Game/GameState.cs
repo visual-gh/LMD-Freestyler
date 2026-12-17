@@ -263,6 +263,12 @@ internal static class GameState
     {
         private static void Postfix(BikeLocomotion __instance)
         {
+            // Steering by screen, LB + down for a wheelie would turn the bike around. While LB has the stick, only sideways steers, as on the classic scheme.
+            if (Config.Enabled && LMDFreestyler.Control.StickInput.LeanOwnsSteering)
+            {
+                __instance.field_Private_Single_1 = LMDFreestyler.Control.StickInput.Stick.x;
+            }
+
             __instance.field_Private_Single_1 *= SteerShare;
             if (!Drives && __instance.field_Private_Single_2 > 0f)
             {
@@ -490,6 +496,23 @@ internal static class GameState
             }
 
             return false;
+        }
+    }
+
+    /// <summary>The pad steers by screen direction, which the game calls Absolute: the bike heads where the stick points, so stick down turns it toward the camera.</summary>
+    public static bool ScreenSteering
+    {
+        get
+        {
+            try
+            {
+                var input = Il2CppMegagon.Downhill.InputManager.prop_InputMethod_0?.TryCast<Il2CppMegagon.Downhill.Input.InputMethod_AdaptiveSwitch>();
+                return input != null && input.field_Private_GamepadConfigurations_0 == Il2CppMegagon.Downhill.Input.Devices.GamepadConfigurations.Absolute;
+            }
+            catch
+            {
+                return false;
+            }
         }
     }
 }
