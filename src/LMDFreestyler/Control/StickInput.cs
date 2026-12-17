@@ -127,10 +127,12 @@ internal static class StickInput
             }
         }
 
+        // Mirrored Mode flips the picture and the game's steering, not the pad: sideways is flipped here so spins and tabletops follow the screen.
+        var mirrored = GameState.Mirrored;
         var keys = new Vector2(
             (Input.GetKey(KeyCode.L) ? 1f : 0f) - (Input.GetKey(KeyCode.J) ? 1f : 0f),
             (Input.GetKey(KeyCode.I) ? 1f : 0f) - (Input.GetKey(KeyCode.K) ? 1f : 0f));
-        Stick = Shape(keys.sqrMagnitude > 0f ? keys : raw, Config.Deadzone);
+        Stick = Shape(Mirror(keys.sqrMagnitude > 0f ? keys : raw, mirrored), Config.Deadzone);
         _claimed = ClaimsBoth(buttons, PitchControl.WheelUp, _claimed);
         Lean = LeanHeld(buttons, Input.GetKey(KeyCode.U), _claimed);
         // Jump only works in LMD Custom Rides' rides. In base-game runs a pop could open lines that don't exist.
@@ -141,9 +143,11 @@ internal static class StickInput
         JumpStartsRun = Jump && GameState.WaitingForFirstInput;
         _startPress = live && (_startPress || JumpStartsRun);
         KeyTricks = (ushort)((Input.GetKey(KeyCode.T) ? TrickUp : 0) | (Input.GetKey(KeyCode.G) ? TrickDown : 0) |
-                             (Input.GetKey(KeyCode.F) ? TrickLeft : 0) | (Input.GetKey(KeyCode.H) ? TrickRight : 0));
-        StickTricks = StickTricksOf(buttons, Shape(rawRight, Config.Deadzone));
+                             (Input.GetKey(mirrored ? KeyCode.H : KeyCode.F) ? TrickLeft : 0) | (Input.GetKey(mirrored ? KeyCode.F : KeyCode.H) ? TrickRight : 0));
+        StickTricks = StickTricksOf(buttons, Shape(Mirror(rawRight, mirrored), Config.Deadzone));
     }
+
+    public static Vector2 Mirror(Vector2 stick, bool mirrored) => mirrored ? new Vector2(-stick.x, stick.y) : stick;
 
     /// <summary>The right stick picks a trick on its own, except while LB + RB is held (LMD Alt Camera's chord).</summary>
     public static ushort StickTricksOf(ushort buttons, Vector2 stick) =>

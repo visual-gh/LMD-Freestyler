@@ -137,6 +137,8 @@ internal static class SelfCheck
         Check(StickInput.Shape(new Vector2(0.1f, 0.1f), 0.2f) == Vector2.zero, "dead zone");
         Check(StickInput.Shape(new Vector2(1f, 1f), 0.2f).magnitude <= 1.001f, "diagonals stay in the circle");
         Check(Mathf.Abs(StickInput.Shape(new Vector2(0f, 1f), 0.2f).y - 1f) < 0.001f, "full stick reaches 1");
+        Check(StickInput.Mirror(new Vector2(0.5f, -1f), true) == new Vector2(-0.5f, -1f) && StickInput.Mirror(new Vector2(0.5f, -1f), false) == new Vector2(0.5f, -1f),
+            "mirrored, the stick's sideways flips and up and down stay");
         Check(StickInput.LeanHeld(0x0100, false, false) && !StickInput.LeanHeld(0x0300, false, false) && StickInput.LeanHeld(0, true, false) && !StickInput.LeanHeld(0x0200, false, false),
             "Lean is LB alone, LB + RB belongs to LMD VR");
         Check(StickInput.JumpHeld(0x0200, false, false) && !StickInput.JumpHeld(0x0300, false, false) && StickInput.JumpHeld(0, true, false) && !StickInput.JumpHeld(0x0100, false, false),

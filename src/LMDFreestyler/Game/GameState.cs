@@ -474,6 +474,24 @@ internal static class GameState
 
         return 1f;
     }
+
+    /// <summary>Mirrored Mode's MapMirrorModifierEffect is in the ride.</summary>
+    public static bool Mirrored
+    {
+        get
+        {
+            var effects = Manager<ModifierManager>.prop_T_0?.field_Private_List_1_ModifierEffectBase_0;
+            for (var i = 0; effects != null && i < effects.Count; i++)
+            {
+                if (effects[i]?.TryCast<MapMirrorModifierEffect>() != null)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+    }
 }
 
 /// <summary>The ground's plane from ray hits, kept apart from Unity so SelfCheck can feed it made-up ground. One facet's normal can be
