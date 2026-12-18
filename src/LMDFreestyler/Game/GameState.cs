@@ -6,6 +6,7 @@ using Il2CppMegagon.Downhill.Managers;
 using Il2CppMegagon.Downhill.Modifier;
 using Il2CppMegagon.Downhill.Tracks;
 using Il2CppMegagon.Downhill.Vehicle;
+using Il2CppMegagon.Downhill.Vehicle.Animation;
 using Il2CppMegagon.Downhill.Vehicle.Configuration;
 using Il2CppMegagon.Downhill.Vehicle.Controller;
 using Il2CppRewired;
@@ -273,6 +274,19 @@ internal static class GameState
             if (!Drives && __instance.field_Private_Single_2 > 0f)
             {
                 __instance.field_Private_Single_2 = 0f;
+            }
+        }
+    }
+
+    // Steering by screen, Update hands the animation the game's own steering, not the physics'. Given the same, the front wheel points where the bike turns.
+    [HarmonyPatch(typeof(BikeAnimation), nameof(BikeAnimation.Method_Private_Void_Single_Single_Single_Boolean_0))]
+    private static class ShownSteering
+    {
+        private static void Prefix(ref float __1)
+        {
+            if (Config.Enabled && LMDFreestyler.Control.StickInput.LeanOwnsSteering)
+            {
+                __1 = LMDFreestyler.Control.StickInput.Stick.x * SteerShare;
             }
         }
     }
