@@ -112,10 +112,10 @@ On Windows:
 
 1. Open the game folder: in Steam, right-click the game → Manage → Browse local files.
 2. Download `MelonLoader.x64.zip` (0.7) from [MelonLoader's releases](https://github.com/LavaGang/MelonLoader/releases) and extract it there. Take the zip, not the installer: the installer can pick the wrong build for this game.
-3. Download `LMDFreestyler.dll` from this mod's [releases page](https://github.com/visual-gh/LMD-Freestyler/releases/latest) and put it in the `Mods` folder there (make the folder if there isn't one yet).
+3. Download `LMD-Freestyler.dll` from this mod's [releases page](https://github.com/visual-gh/LMD-Freestyler/releases/latest) and put it in the `Mods` folder there (make the folder if there isn't one yet). If an older `LMDFreestyler.dll` is there, delete it.
 4. Start the game. The first start takes a few minutes while MelonLoader sets itself up.
 
-MelonLoader runs on .NET 6. If the mods don't load, install the [.NET 6 Runtime](https://dotnet.microsoft.com/download/dotnet/6.0) (x64). To remove the mod, delete `Mods\LMDFreestyler.dll`: your settings stay in `UserData`.
+MelonLoader runs on .NET 6. If the mods don't load, install the [.NET 6 Runtime](https://dotnet.microsoft.com/download/dotnet/6.0) (x64). To remove the mod, delete `Mods\LMD-Freestyler.dll`: your settings stay in `UserData`.
 
 <br>
 
@@ -128,7 +128,7 @@ MelonLoader runs on .NET 6. If the mods don't load, install the [.NET 6 Runtime]
 
 ## Building
 
-You need the game with MelonLoader (started once) and a .NET SDK 6 or newer. `.\build.ps1` builds the mod and puts `LMDFreestyler.dll` in `dist\`. Add `-Install` to copy it into the game's `Mods` folder too.
+You need the game with MelonLoader (started once) and a .NET SDK 6 or newer. `.\build.ps1` builds the mod and puts `LMD-Freestyler.dll` in `dist\`. Add `-Install` to copy it into the game's `Mods` folder too.
 
 <br>
 

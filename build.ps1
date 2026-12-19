@@ -1,4 +1,4 @@
-# Builds the mod and puts the release file in dist\ (LMDFreestyler.dll, the only release asset).
+# Builds the mod and puts the release file in dist\ (LMD-Freestyler.dll, the only release asset). The assembly inside stays LMDFreestyler.
 #   -Configuration  Release (default) or Debug; only a Debug build carries SelfCheck for the recon tool
 #   -Install        also copies the DLL into the game's Mods folder, for test loops
 #   -GameDir        where the game is installed (the project references MelonLoader's generated assemblies there)
@@ -17,14 +17,15 @@ if ($LASTEXITCODE -ne 0) { throw "build failed" }
 $dll = Join-Path $root "src\LMDFreestyler\bin\$Configuration\net6.0\LMDFreestyler.dll"
 if ($Configuration -eq "Release") {
     New-Item -ItemType Directory -Force (Join-Path $root "dist") | Out-Null
-    Copy-Item $dll (Join-Path $root "dist") -Force
-    "built $root\dist\LMDFreestyler.dll"
+    Copy-Item $dll (Join-Path $root "dist\LMD-Freestyler.dll") -Force
+    "built $root\dist\LMD-Freestyler.dll"
 }
 else {
     "built $dll"
 }
 
 if ($Install) {
-    Copy-Item $dll (Join-Path $GameDir "Mods") -Force
+    Remove-Item (Join-Path $GameDir "Mods\LMDFreestyler.dll") -ErrorAction SilentlyContinue # the name before 1.0.1, which would load twice
+    Copy-Item $dll (Join-Path $GameDir "Mods\LMD-Freestyler.dll") -Force
     "installed to $GameDir\Mods"
 }
